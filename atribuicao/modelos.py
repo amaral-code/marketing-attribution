@@ -48,7 +48,9 @@ def chance_de_converter(contagem: np.ndarray, sem: int | None = None) -> float:
 
 
 def markov(toques: pd.DataFrame, vendas: pd.DataFrame) -> np.ndarray:
-    m = transicoes(toques, vendas.comprou.to_numpy())
+    comprou = np.zeros(int(toques.lead.max()) + 1, dtype=bool)  # indexado pelo id do lead
+    comprou[vendas.lead[vendas.comprou].to_numpy()] = True
+    m = transicoes(toques, comprou)
     base = chance_de_converter(m)
     remocao = np.array([1 - chance_de_converter(m, sem=c) / base for c in range(K)])
     return remocao / remocao.sum() * vendas.valor.sum()
