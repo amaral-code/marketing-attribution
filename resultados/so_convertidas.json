@@ -1,0 +1,257 @@
+{
+  "primeiro_toque": {
+    "erro_pp": {
+      "media": 4.2277,
+      "ic95": [
+        3.3192,
+        5.2067
+      ]
+    },
+    "ganho": {
+      "media": 0.503,
+      "ic95": [
+        0.5011,
+        0.5049
+      ]
+    },
+    "fracao_do_melhor": {
+      "media": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ]
+    },
+    "participacao": {
+      "email": 0.1536,
+      "evento": 0.1065,
+      "google_ads": 0.2075,
+      "indicacao": 0.1424,
+      "linkedin_ads": 0.1459,
+      "organico": 0.0905,
+      "webinar": 0.1535
+    },
+    "movimento_r": {
+      "email": 51608,
+      "evento": -289149,
+      "google_ads": 38300,
+      "indicacao": 31555,
+      "linkedin_ads": -13997,
+      "organico": 62152,
+      "webinar": 119530
+    }
+  },
+  "ultimo_toque": {
+    "erro_pp": {
+      "media": 13.0007,
+      "ic95": [
+        12.6263,
+        13.3191
+      ]
+    },
+    "ganho": {
+      "media": 0.2416,
+      "ic95": [
+        0.1594,
+        0.2687
+      ]
+    },
+    "fracao_do_melhor": {
+      "media": 0.4803,
+      "ic95": [
+        0.3161,
+        0.5343
+      ]
+    },
+    "participacao": {
+      "email": 0.3224,
+      "evento": 0.0069,
+      "google_ads": 0.3604,
+      "indicacao": 0.0,
+      "linkedin_ads": 0.0041,
+      "organico": 0.2983,
+      "webinar": 0.0077
+    },
+    "movimento_r": {
+      "email": 51608,
+      "evento": -188559,
+      "google_ads": 189385,
+      "indicacao": -15426,
+      "linkedin_ads": -96769,
+      "organico": 62152,
+      "webinar": -2391
+    }
+  },
+  "linear": {
+    "erro_pp": {
+      "media": 8.3505,
+      "ic95": [
+        8.0035,
+        8.7299
+      ]
+    },
+    "ganho": {
+      "media": 0.4501,
+      "ic95": [
+        0.3943,
+        0.5042
+      ]
+    },
+    "fracao_do_melhor": {
+      "media": 0.895,
+      "ic95": [
+        0.7855,
+        1.0
+      ]
+    },
+    "participacao": {
+      "email": 0.352,
+      "evento": 0.034,
+      "google_ads": 0.1384,
+      "indicacao": 0.0226,
+      "linkedin_ads": 0.0822,
+      "organico": 0.319,
+      "webinar": 0.0518
+    },
+    "movimento_r": {
+      "email": 51608,
+      "evento": -289149,
+      "google_ads": 96306,
+      "indicacao": 30924,
+      "linkedin_ads": -13997,
+      "organico": 62152,
+      "webinar": 62156
+    }
+  },
+  "markov": {
+    "erro_pp": {
+      "media": 4.2467,
+      "ic95": [
+        4.0223,
+        4.5559
+      ]
+    },
+    "ganho": {
+      "media": 0.503,
+      "ic95": [
+        0.5011,
+        0.5049
+      ]
+    },
+    "fracao_do_melhor": {
+      "media": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ]
+    },
+    "participacao": {
+      "email": 0.2436,
+      "evento": 0.0647,
+      "google_ads": 0.1959,
+      "indicacao": 0.0436,
+      "linkedin_ads": 0.1195,
+      "organico": 0.2353,
+      "webinar": 0.0975
+    },
+    "movimento_r": {
+      "email": 51608,
+      "evento": -289149,
+      "google_ads": 38300,
+      "indicacao": 31555,
+      "linkedin_ads": -13997,
+      "organico": 62152,
+      "webinar": 119530
+    }
+  },
+  "shapley": {
+    "erro_pp": {
+      "media": 5.2402,
+      "ic95": [
+        4.8304,
+        5.8925
+      ]
+    },
+    "ganho": {
+      "media": 0.503,
+      "ic95": [
+        0.5011,
+        0.5049
+      ]
+    },
+    "fracao_do_melhor": {
+      "media": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ]
+    },
+    "participacao": {
+      "email": 0.2543,
+      "evento": 0.0538,
+      "google_ads": 0.175,
+      "indicacao": 0.036,
+      "linkedin_ads": 0.1139,
+      "organico": 0.2803,
+      "webinar": 0.0867
+    },
+    "movimento_r": {
+      "email": 51608,
+      "evento": -289149,
+      "google_ads": 38300,
+      "indicacao": 31555,
+      "linkedin_ads": -13997,
+      "organico": 62152,
+      "webinar": 119530
+    }
+  },
+  "verdade": {
+    "erro_pp": {
+      "media": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ]
+    },
+    "ganho": {
+      "media": 0.503,
+      "ic95": [
+        0.5011,
+        0.5049
+      ]
+    },
+    "fracao_do_melhor": {
+      "media": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ]
+    },
+    "participacao": {
+      "email": 0.1829,
+      "evento": 0.1034,
+      "google_ads": 0.1471,
+      "indicacao": 0.0921,
+      "linkedin_ads": 0.1253,
+      "organico": 0.1961,
+      "webinar": 0.1531
+    },
+    "movimento_r": {
+      "email": 51608,
+      "evento": -289149,
+      "google_ads": 38300,
+      "indicacao": 31555,
+      "linkedin_ads": -13997,
+      "organico": 62152,
+      "webinar": 119530
+    }
+  },
+  "melhor_possivel": {
+    "media": 0.503,
+    "ic95": [
+      0.5011,
+      0.5049
+    ]
+  },
+  "repeticoes": 50,
+  "segundos": 51.9
+}
