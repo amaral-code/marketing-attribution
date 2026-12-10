@@ -1,0 +1,24 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: pytest -q
+      - name: uma repetição de ponta a ponta
+        run: |
+          python -c "
+          from atribuicao.experimento import uma_rodada
+          r = {x['modelo']: x for x in uma_rodada(0)}
+          assert r['shapley']['ganho'] > r['ultimo_toque']['ganho'], r
+          assert abs(r['verdade']['ganho'] - r['verdade']['melhor']) < 1e-3, r
+          print({m: round(x['ganho'], 3) for m, x in r.items()})"

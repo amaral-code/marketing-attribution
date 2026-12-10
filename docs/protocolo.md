@@ -44,3 +44,11 @@ O gerador não tem jornadas: cada lead tem um canal de origem e contagens (e-mai
 ## Repetições
 
 As jornadas e as vendas são sorteadas 50 vezes. Cada modelo roda em cada repetição, e os números são a média, com o intervalo de 2,5% a 97,5%.
+
+## Desvios
+
+1. **Quem recebe o dinheiro pode, no máximo, dobrar o orçamento.** O protocolo mandava os 20% inteiros para o canal de melhor retorno. Na primeira rodada, todos os modelos mandaram R$ 303 mil para o e-mail, que custa R$ 52 mil: o canal seria multiplicado por 6,9, longe de onde a premissa de retornos decrescentes faz sentido. Com isso, todos os modelos acertaram e a comparação perdeu o sentido. Agora o dinheiro vai para os canais de melhor retorno em ordem, cada um no máximo dobrando. A busca pelo melhor possível usa o mesmo limite. A mudança foi decidida depois de ver essa primeira rodada.
+2. **O Shapley usa o valor por subconjunto**, a receita das jornadas vendidas cujos canais estão todos dentro do conjunto (a versão usual em atribuição). O protocolo falava em taxa de venda das jornadas com exatamente aqueles canais, o que deixa conjuntos sem jornada indefinidos.
+3. **2 cenários extras, decididos depois do protocolo.** Em **"sem armadilha"**, o Google Ads de quem pediu demo cai em qualquer ponto da jornada, e não no fim. Isso separa o efeito da posição do efeito da coocorrência. Em **"só convertidas"**, o CRM guardou só as jornadas de quem comprou, um erro comum de dados.
+4. **A divisão das participações usa a receita vendida da repetição** como total, para que todos os modelos sejam comparáveis com a verdade normalizada.
+5. **O painel é um CSV pronto para Tableau ou Power BI** (`painel/atribuicao.csv`, uma linha por cenário, repetição, modelo e canal), junto com 3 gráficos no README. Não publiquei um `.twbx` ou `.pbix`: o Tableau Public exige uma conta, e o Power BI Desktop exige a instalação do programa.
