@@ -1,12 +1,42 @@
-# marketing-attribution
+# Atribuição de marketing · NovaTech
 
-[![CI](https://github.com/amaral-code/marketing-attribution/actions/workflows/ci.yml/badge.svg)](https://github.com/amaral-code/marketing-attribution/actions/workflows/ci.yml)
+[![CI](https://github.com/amaral-code/marketing-attribution/actions/workflows/ci.yml/badge.svg)](https://github.com/amaral-code/marketing-attribution/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/amaral-code/marketing-attribution)](https://github.com/amaral-code/marketing-attribution/releases)
 
-**PT** · [EN](#english)
+[English](README.en.md)
 
 A NovaTech gastou **R$ 1,52 milhão em 7 canais** em 4 anos. Quanto da receita cada canal trouxe, e para onde mover 20% do orçamento?
 
-Este projeto compara 5 modelos de atribuição (primeiro toque, último toque, linear, Markov e Shapley) com uma **verdade conhecida**, e mede quanto de receita se ganha seguindo cada um.
+Este projeto compara 5 modelos de atribuição (primeiro toque, último toque, linear, Markov e Shapley) com uma **verdade conhecida**, e mede quanto de receita se ganha seguindo cada um. É o projeto 26 da série.
+
+## Como explicar em 1 minuto
+
+1. **Problema:** cada modelo de atribuição dá uma resposta, e nenhum é conferido contra o efeito real dos canais. O último toque dá o crédito ao Google Ads de marca, que aparece no fim de quem já decidiu comprar.
+2. **Decisão:** verdade plantada, 5 modelos (3 em SQL no DuckDB, Markov e Shapley implementados aqui) e todos julgados pela mesma regra de orçamento. Alternativas e custo em [docs/decisoes.md](docs/decisoes.md).
+3. **Engenharia:** jornadas montadas dos campos reais dos 8.000 leads; Markov conferido à mão e por 20 mil passeios aleatórios; Shapley conferido à mão e pela soma; 50 repetições e 3 cenários; protocolo antes do código.
+4. **Prova:** primeiro toque e Shapley trazem 100% do ganho possível; o último toque, 48%. Cortar metade do evento é a conclusão de 4 dos 5 modelos e da verdade.
+5. **O que deu errado:** o Markov também caiu na armadilha (79%), por outro caminho. E a falha provocada "só jornadas convertidas", que deveria piorá-lo, não piorou: ele foi a 100%.
+
+## Onde ele entra
+
+```mermaid
+flowchart LR
+    G["01 gerador<br/>8.000 leads"] --> J["jornadas<br/>6,6 toques por lead"]
+    J --> S["SQL no DuckDB<br/>primeiro, último, linear"]
+    J --> M["Markov e Shapley"]
+    S --> O["regra de orçamento<br/>20%"]
+    M --> O
+    O --> V["receita verdadeira"]
+    V -.teste sorteado.-> P13["13 e 25"]
+```
+
+## O que rodou e onde
+
+| Peça | Ferramenta | Onde roda | Por quê |
+| --- | --- | --- | --- |
+| Regras fixas | SQL no DuckDB ([regras.sql](sql/regras.sql)) | local e CI | o que um time de BI escreveria |
+| Markov e Shapley | Python, NumPy | local e CI | conferidos à mão |
+| Experimento | 3 cenários × 50 repetições | local, cerca de 4 min | a média de muitos sorteios |
+| Painel | CSV para Tableau ou Power BI | `painel/atribuicao.csv` | uma linha por cenário, repetição, modelo e canal |
 
 ## Problema
 
@@ -80,6 +110,15 @@ O resultado fica registrado como encontrado, e não como uma recomendação: com
 
 Seguir a melhor realocação aumenta a receita esperada em **50%** (de 50,1% a 50,5% nas 50 repetições). **Esse tamanho vem das premissas**, sobretudo da resposta do volume ao gasto (expoente 0,7) aplicada a canais baratos que dobram. O que se pode levar para a vida real é a comparação entre os modelos, e não os 50%.
 
+## Falhas e achados
+
+| O que aconteceu | Como apareceu | O que mudou |
+| --- | --- | --- |
+| O último toque põe R$ 189 mil no Google Ads | armadilha plantada | recomendação: não mover dinheiro para o Google Ads sem teste sorteado |
+| O Markov também cai na armadilha (79%) | mesmo cenário | sem a armadilha, vai a 100%: o problema é a posição |
+| Todos os modelos mandavam R$ 303 mil para o e-mail, que custa R$ 52 mil | primeira rodada | cada canal no máximo dobra (desvio 1) |
+| "Só jornadas convertidas" não piorou o Markov | falha provocada | registrado como encontrado, não como recomendação |
+
 ## Limites
 
 - **A verdade é plantada.** Os números dizem quais modelos encontram um efeito conhecido, e não quanto cada canal vende na NovaTech.
@@ -98,46 +137,16 @@ python -m atribuicao.experimento        # 3 cenários × 50 repetições: cerca 
 python -m atribuicao.graficos           # imagens/ e painel/atribuicao.csv
 ```
 
-Para usar com jornadas reais, veja o [runbook](docs/runbook.md).
+Decisões: [docs/decisoes.md](docs/decisoes.md). Para usar com jornadas reais: [docs/runbook.md](docs/runbook.md).
 
----
+## CI/CD
 
-## English
+| Workflow | Quando | O que faz |
+| --- | --- | --- |
+| ci | push e pull request | ruff, 8 testes e uma repetição de ponta a ponta |
+| release | tag `v*` | testa de novo e publica resultados, imagens, painel, SQL e documentos |
+| Dependabot | todo mês | actions e pip |
 
-NovaTech spent **R$ 1.52M across 7 channels** over 4 years. This repo compares 5 attribution models against a **known, planted truth** and measures the true revenue gained by following each one's budget advice. The models are first touch, last touch and linear (SQL in DuckDB), plus Markov removal effect and Shapley (implemented here).
+## Licença
 
-**Setup.**
-- Journeys (6.6 touches per lead) are built from the generator's real lead fields.
-- Each channel has a planted effect on purchase probability. Brand-search Google Ads has almost none, yet it is the last touch for 77% of demo requesters.
-- The truth is the drop in expected revenue when a channel is removed.
-- Every model goes through the same budget rule: move 20% from the worst-ROI channels to the best.
-- There are 50 repetitions, and the [protocol](docs/protocolo.md) was committed before any code.
-- Markov is checked by hand and against 20,000 random walks; Shapley by hand and by efficiency.
-
-**Results.**
-
-| Model | Gain, % of best possible | Share error (pp) | Google Ads share |
-| --- | ---: | ---: | ---: |
-| First touch | 100% | 4.2 | 21% |
-| Shapley | 100% | 5.2 | 18% |
-| Linear | 90% | 8.4 | 14% |
-| Markov | 79% | 5.6 | 22% |
-| Last touch | 48% | 13.0 | 36% |
-| *Truth* | | | *15%* |
-
-- Last touch moves R$ 189k into Google Ads. Markov is also fooled, by the Google Ads → sale transition.
-- Without the late-position trap, Markov reaches 100%.
-- Provoked failure: keeping only converting journeys did **not** hurt Markov. It reached 100%, and its error fell to 4.2 pp, because removal then ignores order.
-
-**Recommendation.**
-- Cut half of the events budget (R$ 918 per lead): 4 of 5 models and the truth agree.
-- Move the money mainly to webinars (R$ 126 per lead).
-- Do not shift budget to Google Ads on last-touch evidence; run a geo or time holdout first.
-- The best reallocation raises expected revenue by 50%, but that size is driven by the assumed spend response (exponent 0.7). The model comparison is the takeaway, not the 50%.
-
-**Limits.**
-- The truth is planted and measured by removal, which favors Markov.
-- The spend response is an assumption.
-- The budget rule is coarse.
-- The dashboard ships as a Tableau/Power BI-ready CSV, not a published workbook.
-- No attribution model measures causation; only randomized tests do.
+MIT
